@@ -4,32 +4,10 @@ canvas.id = 'can';
 document.body.appendChild(canvas);
 const ctx = canvas.getContext('2d');
 
-const flash = document.createElement('div');
-flash.id = 'flash';
-document.body.appendChild(flash);
-
-const labelTL = document.createElement('div');
-labelTL.id = 'label-topl';
-labelTL.textContent = 'swarm.time';
-document.body.appendChild(labelTL);
-
-const labelTR = document.createElement('div');
-labelTR.id = 'label-topr';
-labelTR.textContent = 's: scatter';
-document.body.appendChild(labelTR);
-
-const labelBL = document.createElement('div');
-labelBL.id = 'label-bottoml';
-labelBL.textContent = 'f: freeze';
-document.body.appendChild(labelBL);
-
-const labelBR = document.createElement('div');
-labelBR.id = 'label-bottomr';
-labelBR.textContent = 'c: color';
-document.body.appendChild(labelBR);
-
+let flashAlpha = 0;
 let swarm = null;
 let lastHour = -1;
+let lastTime = '';
 
 function hardClear(){
     ctx.globalAlpha = 1;
@@ -56,8 +34,7 @@ window.addEventListener('resize',()=>{
 resize();
 
 function triggerFlash(){
-    flash.classList.add('on');
-    setTimeout(()=> flash.classList.remove('on'), 120);
+    flashAlpha = 0.07;
 }
 
 function getTime(){
@@ -69,14 +46,55 @@ function getTime(){
     return `${hrs}:${min}`
 }
 
-let lastTime = '';
+
 
 function checkTime(){
-    const now = new Date();
     const timeStr = getTime();
     if (timeStr !== swarm.lastTimeStr && !swarm.scattered){
         swarm.setTargets(timeStr);
     }
+}
+
+function drawLabels(){
+    const color = swarm.currentColor();
+    const wid = canvas.width;
+    const hei = canvas.height;
+    const pad = 20;
+
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = color;
+    ctx.font="15px 'Space Mono', monospace";
+    ctx.letterSpacing =  '-1.5px';
+
+
+    ctx.textAlign ='left';
+    ctx.textBaseline='top';
+    ctx.fillText('swarm.time', pad, pad);
+
+    ctx.textAlign = 'right';
+    ctx.fillText('s:  scatter', wid - pad, pad);
+
+    ctx.textAlign='left';
+    ctx.textBaseline='bottom';
+    ctx.fillText('f: freeze', pad, hei - pad);
+
+    ctx.textAlign='right';
+    ctx.fillText('c: color', wid - pad, hei - pad);
+
+    ctx.globalAlpha = 1;
+    ctx.letterSpacing = '0px'
+}
+
+function drawFlash(){
+    if (flashAlpha <= 0){
+        return;
+    }
+    ctx.globalAlpha = flashAlpha;
+    ctx.fillStyle = swarm.currentColor();
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    flashAlpha = Math.max(0, flashAlpha-0.005);
+
+    ctx.globalAlpha = 1;
 }
 
 function loop(){
@@ -90,6 +108,8 @@ function loop(){
 
     swarm.update();
     swarm.draw(ctx);
+    drawLabels();
+    drawFlash();
     checkTime();
 
     requestAnimationFrame(loop);
