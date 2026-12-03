@@ -219,6 +219,10 @@ class ParticleSystem{
         return palettes[currentPalette].bg;
     }
 
+    currentColor(){
+        return palettes[currentPalette].color;
+    }
+
     update(){
         for (const p of this.particles){
             p.update(this.scattered ,  this.frozen);
