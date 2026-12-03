@@ -1,9 +1,34 @@
-const canvas = document.getElementById('can');
+const canvas = document.createElement('canvas');
+canvas.id = 'can';
+
+document.body.appendChild(canvas);
 const ctx = canvas.getContext('2d');
-const flash = document.getElementById('flash');
+
+const flash = document.createElement('div');
+flash.id = 'flash';
+document.body.appendChild(flash);
+
+const labelTL = document.createElement('div');
+labelTL.id = 'label-topl';
+labelTL.textContent = 'swarm.time';
+document.body.appendChild(labelTL);
+
+const labelTR = document.createElement('div');
+labelTR.id = 'label-topr';
+labelTR.textContent = 's: scatter';
+document.body.appendChild(labelTR);
+
+const labelBL = document.createElement('div');
+labelBL.id = 'label-bottoml';
+labelBL.textContent = 'f: freeze';
+document.body.appendChild(labelBL);
+
+const labelBR = document.createElement('div');
+labelBR.id = 'label-bottomr';
+labelBR.textContent = 'c: color';
+document.body.appendChild(labelBR);
 
 let swarm = null;
-let voice = null;
 let lastHour = -1;
 
 function hardClear(){
@@ -51,16 +76,6 @@ function checkTime(){
     const timeStr = getTime();
     if (timeStr !== swarm.lastTimeStr && !swarm.scattered){
         swarm.setTargets(timeStr);
-    }
-
-    const hrs = now.getHours();
-    if (hrs !== lastHour && now.getMinutes() === 0 && now.getSeconds() === 0){
-        lastHour = hrs;
-        const hr12 = hrs % 12 || 12;
-        const amPM  = hrs <12 ? 'AM':'PM';
-        if (voice) {
-            voice.speak(`It's ${hr12} o`)
-        }
     }
 }
 
