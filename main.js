@@ -3,6 +3,8 @@ const ctx = canvas.getContext('2d');
 const flash = document.getElementById('flash');
 
 let swarm = null;
+let voice = null;
+let lastHour = -1;
 
 function hardClear(){
     ctx.globalAlpha = 1;
@@ -42,11 +44,23 @@ function getTime(){
     return `${hrs}:${min}`
 }
 
+let lastTime = '';
 
 function checkTime(){
+    const now = new Date();
     const timeStr = getTime();
     if (timeStr !== swarm.lastTimeStr && !swarm.scattered){
         swarm.setTargets(timeStr);
+    }
+
+    const hrs = now.getHours();
+    if (hrs !== lastHour && now.getMinutes() === 0 && now.getSeconds() === 0){
+        lastHour = hrs;
+        const hr12 = hrs % 12 || 12;
+        const amPM  = hrs <12 ? 'AM':'PM';
+        if (voice) {
+            voice.speak(`It's ${hr12} o`)
+        }
     }
 }
 
