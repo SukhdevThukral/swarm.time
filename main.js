@@ -143,4 +143,19 @@ document.fonts.ready.then(async ()=>{
     hardClear();
     swarm.setTargets(getTime());
     loop();
+
+    const voice = new VoiceController((cmd) => {
+        triggerFlash();
+        if(cmd === 'scatter'){
+            swarm.scatter();
+        }
+        if (cmd === 'freeze'){
+            swarm.freeze();
+        }
+        if (cmd === 'color'){
+            applyPalette(swarm.nextPalette());
+        }
+    })
+
+    voice.start();
 });
