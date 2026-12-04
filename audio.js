@@ -1,7 +1,6 @@
 class VoiceController{
     constructor(onCommand){
         this.onCommand = onCommand;
-        this.synth = window.speechSynthesis;
         this.recognition = null;
         this.active = false;
 
@@ -60,30 +59,5 @@ class VoiceController{
         }
         this.active = false;
         this.recognition.stop();
-    }
-
-    speak(text){
-        if (!this.synth){
-            return;
-        }
-        this.synth.cancel();
-        const utt = new SpeechSynthesisUtterance(text);
-        utt.rate = 0.95;
-        utt.pitch = 0.9;
-
-        const trySpeak = () => {
-            const voices = this.synth.getVoices();
-            const pick = voices.find(v=> /Google|Samantha|Karen|Daniel/i.test(v.name)) || voices[0];
-            if (pick) {
-                utt.voice = pick;
-            }
-            this.synth.speak(utt);
-        };
-
-        if (this.synth.getVoices().length){
-            trySpeak();
-        } else {
-            this.synth.onvoiceschanged = trySpeak;
-        }
     }
 }
