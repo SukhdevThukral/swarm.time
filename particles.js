@@ -129,11 +129,9 @@ class ParticleSystem{
         const centerY = this.h * 0.5;
         const step = 3;
 
-        const charWidths = [];
         let totalWidth = 0;
         for (let i =0; i< timeStr.length; i++){
             const cw = tc.measureText(timeStr[i]).width;
-            charWidths.push(cw);
             totalWidth+=cw;
         }
 

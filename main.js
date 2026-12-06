@@ -1,5 +1,4 @@
 const canvas = document.createElement('canvas');
-canvas.id = 'can';
 
 document.body.appendChild(canvas);
 const ctx = canvas.getContext('2d');
@@ -137,7 +136,6 @@ window.addEventListener('keydown',(e)=>{
 });
 
 document.fonts.ready.then(async ()=>{
-    await document.fonts.load("700 48px 'Space Mono'")
     swarm = new ParticleSystem(canvas);
     hardClear();
     swarm.setTargets(getTime());
