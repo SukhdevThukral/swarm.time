@@ -35,23 +35,13 @@ class VoiceController{
             }
         };
 
-        this.recognition.onstart = () => {
-            console.log('SpeechRecoginition: started');
-        }
-
-        this.recognition.onsoundstart = () => {
-            this.speechInProgress = true;
-            console.log('SpeecRecoginition: sound detected');
-        }
 
         this.recognition.onspeechstart = () => {
             this.speechInProgress = true;
-            console.log('SpeechRecoginition: speech detected')
         }
 
         this.recognition.onspeechend = () => {
             this.speechInProgress = false;
-            console.log('SpeechRecoginition: speech ended');
         }
 
         this.recognition.onresult = (e) => {

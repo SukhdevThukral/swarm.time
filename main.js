@@ -6,7 +6,6 @@ const ctx = canvas.getContext('2d');
 
 let flashAlpha = 0;
 let swarm = null;
-let lastHour = -1;
 let lastTime = '';
 
 function hardClear(){

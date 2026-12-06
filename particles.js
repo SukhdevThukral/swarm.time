@@ -1,6 +1,4 @@
 const particle_s = 2000;
-const accent_color = '#E8FF47'
-
 
 const palettes = [
     {bg: '#050508', color: '#E8FF47'},  
