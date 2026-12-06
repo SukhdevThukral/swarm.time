@@ -3,6 +3,7 @@ class VoiceController{
         this.onCommand = onCommand;
         this.recognition = null;
         this.active = false;
+        this.speechInProgress = false;
 
         const w =  /** @type {any} */ (window);
         const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
@@ -18,8 +19,13 @@ class VoiceController{
         this.recognition.lang = 'en-US';
 
         this.recognition.onend=() => {
-            if (this.active){
-                this.recognition.start();
+            if (this.active && !this.speechInProgress){
+                setTimeout(() => {
+                    try{
+                        this.recognition.start();
+                    }
+                    catch (e) {}
+                }, 250);
             }
         };
 
@@ -29,7 +35,27 @@ class VoiceController{
             }
         };
 
+        this.recognition.onstart = () => {
+            console.log('SpeechRecoginition: started');
+        }
+
+        this.recognition.onsoundstart = () => {
+            this.speechInProgress = true;
+            console.log('SpeecRecoginition: sound detected');
+        }
+
+        this.recognition.onspeechstart = () => {
+            this.speechInProgress = true;
+            console.log('SpeechRecoginition: speech detected')
+        }
+
+        this.recognition.onspeechend = () => {
+            this.speechInProgress = false;
+            console.log('SpeechRecoginition: speech ended');
+        }
+
         this.recognition.onresult = (e) => {
+            this.speechInProgress = false;
             const transcript = e.results[e.results.length - 1][0].transcript.trim().toLowerCase();
             console.log('heard:', transcript);
             if (transcript.includes('scatter')){
@@ -40,6 +66,8 @@ class VoiceController{
                 this.onCommand('color');
             }
         };
+
+
     }
 
     start(){
